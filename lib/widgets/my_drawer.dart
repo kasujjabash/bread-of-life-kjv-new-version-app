@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kjv/pages/about_us.dart';
 import 'package:kjv/pages/settings_page.dart';
 import 'package:kjv/pages/devotions.dart';
+import 'package:kjv/pages/more_page.dart';
 import 'package:kjv/widgets/reading_progress_widget.dart';
 
 class MyDrawer extends StatelessWidget {
@@ -118,6 +119,22 @@ class MyDrawer extends StatelessWidget {
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.of(context).pushNamed('/quiz');
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.explore,
+                      color: Colors.deepPurple, size: 28),
+                  title: const Text('More Features',
+                      style: TextStyle(fontWeight: FontWeight.w600)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14)),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const MorePage(),
+                      ),
+                    );
                   },
                 ),
                 
