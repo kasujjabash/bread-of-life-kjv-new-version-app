@@ -10,7 +10,7 @@ import 'package:kjv/services/read_last_index.dart';
 import 'package:kjv/widgets/verse_widget.dart';
 import 'package:kjv/widgets/my_drawer.dart';
 import 'package:kjv/widgets/banner_ad_widget.dart';
-import 'package:kjv/widgets/daily_verse_widget.dart';
+import 'package:kjv/services/reading_progress_service.dart';
 
 import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -23,8 +23,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  DateTime? _sessionStartTime;
+
   @override
   void initState() {
+    _sessionStartTime = DateTime.now();
+    
     // We will resume to the last position the user was
     // Delayed execution to allow the UI to build before scrolling
     Future.delayed(
@@ -43,7 +47,24 @@ class _HomePageState extends State<HomePage> {
         );
       },
     );
+    
+    // Update daily streak when user opens the app
+    ReadingProgressService.updateDailyStreak();
+    
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    // Track reading time when user leaves
+    if (_sessionStartTime != null) {
+      final sessionDuration = DateTime.now().difference(_sessionStartTime!);
+      final minutes = sessionDuration.inMinutes;
+      if (minutes > 0) {
+        ReadingProgressService.addReadingTime(minutes);
+      }
+    }
+    super.dispose();
   }
 
   // Process selected verses to create a formatted string
@@ -132,8 +153,6 @@ class _HomePageState extends State<HomePage> {
             drawer: const MyDrawer(),
             body: Column(
               children: [
-                // Daily Verse Widget
-                const DailyVerseWidget(),
                 // Main content
                 Expanded(
                   child: ScrollablePositionedList.builder(
