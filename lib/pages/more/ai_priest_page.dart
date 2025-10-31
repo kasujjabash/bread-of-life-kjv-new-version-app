@@ -67,14 +67,14 @@ class AIPriestPage extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           decoration: BoxDecoration(
-                            color: Colors.orange.withOpacity(0.1),
+                            color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.orange.withOpacity(0.3)),
+                            border: Border.all(color: Theme.of(context).colorScheme.secondary.withOpacity(0.3)),
                           ),
                           child: Text(
                             'Coming Soon',
                             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: Colors.orange,
+                                  color: Theme.of(context).colorScheme.secondary,
                                   fontWeight: FontWeight.bold,
                                 ),
                           ),

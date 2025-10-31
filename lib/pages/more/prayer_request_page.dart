@@ -50,12 +50,12 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                         borderRadius: BorderRadius.circular(16),
                         gradient: LinearGradient(
                           colors: [
-                            Colors.orange.withOpacity(0.1),
-                            Colors.deepOrange.withOpacity(0.05),
+                            Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                            Theme.of(context).colorScheme.primary.withOpacity(0.05),
                           ],
                         ),
                         border: Border.all(
-                          color: Colors.orange.withOpacity(0.2),
+                          color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
                         ),
                       ),
                       child: Column(
@@ -63,14 +63,14 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                           Icon(
                             Icons.church,
                             size: 48,
-                            color: Colors.orange,
+                            color: Theme.of(context).colorScheme.primary,
                           ),
                           const SizedBox(height: 16),
                           Text(
                             'Share Your Prayer Request',
                             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.orange,
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                           ),
                           const SizedBox(height: 8),
@@ -87,7 +87,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                             '- Mark 11:24',
                             style: Theme.of(context).textTheme.bodySmall?.copyWith(
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.orange,
+                                  color: Theme.of(context).colorScheme.primary,
                                 ),
                           ),
                         ],
@@ -150,7 +150,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                         label: const Text('Submit Prayer Request'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.all(16),
-                          backgroundColor: Colors.orange,
+                          backgroundColor: Theme.of(context).colorScheme.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -176,30 +176,62 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
 
   void _submitRequest() {
     if (_formKey.currentState!.validate()) {
-      // Here you would typically send the request to a server
-      // For now, we'll just show a success message
+      // Show error message for now as requested
       showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            title: const Row(
+            title: Row(
               children: [
-                Icon(Icons.check_circle, color: Colors.green),
-                SizedBox(width: 8),
-                Text('Prayer Request Submitted'),
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Icon(Icons.construction, color: Theme.of(context).colorScheme.secondary, size: 20),
+                ),
+                const SizedBox(width: 12),
+                const Text('Feature Coming Soon'),
               ],
             ),
-            content: const Text(
-              'Thank you for sharing your prayer request. Our community will be praying for you. God hears every prayer!',
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Prayer Request submission is being developed.',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.blue.withOpacity(0.05),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.lightbulb, color: Colors.blue, size: 16),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'For now, you can pray directly or contact our support for prayer requests.',
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: Colors.blue,
+                              ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
             actions: [
               TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  Navigator.of(context).pop(); // Go back to more page
-                },
-                child: const Text('Amen'),
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Got It'),
               ),
             ],
           );

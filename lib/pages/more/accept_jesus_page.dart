@@ -5,7 +5,7 @@ import 'package:kjv/widgets/banner_ad_widget.dart';
 class AcceptJesusPage extends StatelessWidget {
   const AcceptJesusPage({super.key});
 
-  static const String formUrl = 'https://forms.gle/tXh8J9HzgeBUovi66';
+  static const String formUrl = 'https://forms.gle/KXBsq6UWA8Cz28cB7';
 
   @override
   Widget build(BuildContext context) {
@@ -124,7 +124,7 @@ class AcceptJesusPage extends StatelessWidget {
         'title': 'Acknowledge',
         'description': 'Recognize that you are a sinner in need of God\'s forgiveness',
         'verse': '"All have sinned and fall short of the glory of God" - Romans 3:23',
-        'color': Colors.orange,
+        'color': Colors.blue,
       },
       {
         'number': '2',
@@ -244,12 +244,12 @@ class AcceptJesusPage extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Colors.amber.withOpacity(0.1),
-            Colors.orange.withOpacity(0.05),
+            Theme.of(context).colorScheme.tertiary.withOpacity(0.1),
+            Theme.of(context).colorScheme.tertiary.withOpacity(0.05),
           ],
         ),
         border: Border.all(
-          color: Colors.amber.withOpacity(0.3),
+          color: Theme.of(context).colorScheme.tertiary.withOpacity(0.3),
         ),
       ),
       child: Column(
@@ -257,14 +257,14 @@ class AcceptJesusPage extends StatelessWidget {
           Icon(
             Icons.volunteer_activism,
             size: 48,
-            color: Colors.amber[700],
+            color: Theme.of(context).colorScheme.tertiary,
           ),
           const SizedBox(height: 16),
           Text(
             'Ready to Accept Jesus?',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: Colors.amber[700],
+                  color: Theme.of(context).colorScheme.tertiary,
                 ),
           ),
           const SizedBox(height: 12),
