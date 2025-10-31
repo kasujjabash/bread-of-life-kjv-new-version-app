@@ -38,48 +38,56 @@ class MorePage extends StatelessWidget {
                       title: 'AI Priest',
                       subtitle: 'Coming Soon',
                       icon: Icons.psychology,
+                      color: Colors.deepPurple,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AIPriestPage())),
                     ),
                     _FeatureItem(
                       title: 'Learning Plan',
                       subtitle: 'Track Progress',
                       icon: Icons.school,
+                      color: Colors.blue,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const LearningPlanPage())),
                     ),
                     _FeatureItem(
                       title: 'Spiritual Growth',
                       subtitle: 'Fasting & More',
                       icon: Icons.spa,
+                      color: Colors.green,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SpiritualDisciplinePage())),
                     ),
                     _FeatureItem(
                       title: 'Accept Jesus',
                       subtitle: 'New Life',
                       icon: Icons.favorite,
+                      color: Colors.red,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AcceptJesusPage())),
                     ),
                     _FeatureItem(
                       title: 'Prayer Requests',
                       subtitle: 'Share & Pray',
                       icon: Icons.church,
+                      color: Colors.orange,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const PrayerRequestPage())),
                     ),
                     _FeatureItem(
                       title: 'Community',
                       subtitle: 'Connect',
                       icon: Icons.group,
+                      color: Colors.teal,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const CommunityPage())),
                     ),
                     _FeatureItem(
                       title: 'Account',
                       subtitle: 'Profile',
                       icon: Icons.person_add,
+                      color: Colors.indigo,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const CreateAccountPage())),
                     ),
                     _FeatureItem(
                       title: 'Support',
                       subtitle: 'Help & Contact',
                       icon: Icons.help_outline,
+                      color: Colors.blueGrey,
                       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const HelpPage())),
                     ),
                   ]),
@@ -106,10 +114,10 @@ class MorePage extends StatelessWidget {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        crossAxisSpacing: 8,
-        mainAxisSpacing: 8,
-        childAspectRatio: 0.85,
+        crossAxisCount: 3,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 0.9,
       ),
       itemCount: items.length,
       itemBuilder: (context, index) {
@@ -127,7 +135,7 @@ class MorePage extends StatelessWidget {
         onTap: item.onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
             color: Theme.of(context).colorScheme.surface,
@@ -141,13 +149,13 @@ class MorePage extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primary.withOpacity(0.08),
+                  color: item.color.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
                   item.icon,
                   size: 24,
-                  color: Theme.of(context).colorScheme.primary,
+                  color: item.color,
                 ),
               ),
               const SizedBox(height: 8),
@@ -184,12 +192,14 @@ class _FeatureItem {
   final String title;
   final String subtitle;
   final IconData icon;
+  final Color color;
   final VoidCallback onTap;
 
   const _FeatureItem({
     required this.title,
     required this.subtitle,
     required this.icon,
+    required this.color,
     required this.onTap,
   });
 }
