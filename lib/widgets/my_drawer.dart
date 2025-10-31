@@ -3,7 +3,6 @@ import 'package:kjv/pages/about_us.dart';
 import 'package:kjv/pages/settings_page.dart';
 import 'package:kjv/pages/devotions.dart';
 import 'package:kjv/pages/more_page.dart';
-import 'package:kjv/widgets/reading_progress_widget.dart';
 
 class MyDrawer extends StatelessWidget {
   const MyDrawer({super.key});
@@ -121,6 +120,7 @@ class MyDrawer extends StatelessWidget {
                     Navigator.of(context).pushNamed('/quiz');
                   },
                 ),
+                const Divider(indent: 16, endIndent: 16, height: 24),
                 ListTile(
                   leading: const Icon(Icons.explore,
                       color: Colors.deepPurple, size: 28),
@@ -137,10 +137,6 @@ class MyDrawer extends StatelessWidget {
                     );
                   },
                 ),
-                
-                // Reading Progress Widget
-                const ReadingProgressWidget(),
-                
                 const Divider(indent: 16, endIndent: 16, height: 24),
                 ListTile(
                   leading: const Icon(Icons.settings_rounded,

@@ -196,25 +196,19 @@ class _LearningPlanPageState extends State<LearningPlanPage>
         'title': 'New Testament Journey',
         'description': 'Start with the Gospels and Paul\'s letters',
         'books': ['Matthew', 'Mark', 'Luke', 'John', 'Romans'],
-        'color': Colors.green,
         'icon': Icons.auto_stories,
-        'progress': 0.3,
       },
       {
         'title': 'Old Testament Wisdom',
         'description': 'Explore Psalms, Proverbs, and Ecclesiastes',
         'books': ['Psalms', 'Proverbs', 'Ecclesiastes', 'Job'],
-        'color': Colors.orange,
         'icon': Icons.lightbulb,
-        'progress': 0.1,
       },
       {
         'title': 'Biblical History',
         'description': 'From Genesis through the Kings',
         'books': ['Genesis', 'Exodus', '1 Samuel', '2 Samuel'],
-        'color': Colors.purple,
         'icon': Icons.history_edu,
-        'progress': 0.05,
       },
     ];
 
@@ -259,12 +253,12 @@ class _LearningPlanPageState extends State<LearningPlanPage>
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: (path['color'] as Color).withOpacity(0.1),
+                  color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
                   path['icon'] as IconData,
-                  color: path['color'] as Color,
+                  color: Theme.of(context).colorScheme.primary,
                   size: 24,
                 ),
               ),
@@ -292,33 +286,7 @@ class _LearningPlanPageState extends State<LearningPlanPage>
           ),
           const SizedBox(height: 16),
           
-          // Progress bar
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Progress',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  Text(
-                    '${((path['progress'] as double) * 100).toInt()}%',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: path['progress'] as double,
-                backgroundColor: Colors.grey.withOpacity(0.2),
-                valueColor: AlwaysStoppedAnimation<Color>(path['color'] as Color),
-              ),
-            ],
-          ),
+
           
           const SizedBox(height: 16),
           
@@ -329,13 +297,13 @@ class _LearningPlanPageState extends State<LearningPlanPage>
             children: (path['books'] as List<String>).map((book) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: (path['color'] as Color).withOpacity(0.1),
+                color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.5),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 book,
                 style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: path['color'] as Color,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.w500,
                     ),
               ),
@@ -355,21 +323,18 @@ class _LearningPlanPageState extends State<LearningPlanPage>
         'value': progressData!['versesRead'].toString(),
         'total': progressData!['totalVerses'].toString(),
         'icon': Icons.format_quote,
-        'color': Colors.teal,
       },
       {
         'title': 'Chapters',
         'value': progressData!['chaptersRead'].toString(),
         'total': progressData!['totalChapters'].toString(),
         'icon': Icons.article,
-        'color': Colors.indigo,
       },
       {
         'title': 'Reading Time',
         'value': progressData!['totalReadingTimeHours'],
         'total': 'hours',
         'icon': Icons.access_time,
-        'color': Colors.red,
       },
     ];
 
@@ -389,17 +354,17 @@ class _LearningPlanPageState extends State<LearningPlanPage>
               margin: const EdgeInsets.only(right: 8),
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: (stat['color'] as Color).withOpacity(0.1),
+                color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: (stat['color'] as Color).withOpacity(0.2),
+                  color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
                 ),
               ),
               child: Column(
                 children: [
                   Icon(
                     stat['icon'] as IconData,
-                    color: stat['color'] as Color,
+                    color: Theme.of(context).colorScheme.primary,
                     size: 24,
                   ),
                   const SizedBox(height: 8),
@@ -407,7 +372,7 @@ class _LearningPlanPageState extends State<LearningPlanPage>
                     stat['value'] as String,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: stat['color'] as Color,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                   ),
                   Text(
