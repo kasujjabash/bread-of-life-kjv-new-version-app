@@ -1,0 +1,48 @@
+name: kjv
+description: "Bread Of Life - A Bible study and quiz app"
+publish_to: "none"
+version: 1.3.0+6
+
+environment:
+  sdk: ">=3.2.3 <4.0.0"
+
+dependencies:
+  clipboard: ^2.0.2
+  expandable: ^5.0.1
+  flutter:
+    sdk: flutter
+  fluttertoast: ^8.2.12
+  get: ^4.7.2
+  google_mobile_ads: ^5.1.0
+  google_nav_bar: ^5.0.7
+  provider: ^6.1.1
+  scroll_to_index: ^3.0.1
+  scrollable_positioned_list: ^0.3.8
+  shared_preferences: ^2.5.3
+  win32: ^5.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.3
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/devotion-1.jpg
+    - assets/images/devotion-2.jpg
+    - assets/images/devotion-3.jpg
+    - assets/images/devotion-4.jpg
+    - assets/images/devotion-5.jpg
+    - assets/images/devotion-6.jpg
+    - assets/images/devotion-7.jpg
+    - assets/images/devotion-8.jpg
+    - assets/images/app-icon.png
+    - assets/kjv.json
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/app-icon.png"
+  remove_alpha_ios: true
