@@ -413,7 +413,11 @@ class AcceptJesusPage extends StatelessWidget {
       if (await canLaunchUrl(uri)) {
         await launchUrl(
           uri,
-          mode: LaunchMode.externalApplication,
+          mode: LaunchMode.inAppWebView,
+          webViewConfiguration: const WebViewConfiguration(
+            enableJavaScript: true,
+            enableDomStorage: true,
+          ),
         );
       } else {
         if (context.mounted) {
