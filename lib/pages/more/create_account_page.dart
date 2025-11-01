@@ -26,36 +26,52 @@ class CreateAccountPage extends StatelessWidget {
                         color: Colors.indigo.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      child: const Icon(Icons.person_add, size: 60, color: Colors.indigo),
+                      child: const Icon(Icons.person_add,
+                          size: 60, color: Colors.indigo),
                     ),
                     const SizedBox(height: 24),
                     Text(
                       'Account Creation',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.indigo,
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.indigo,
+                              ),
                     ),
                     const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.tertiary.withOpacity(0.1),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .tertiary
+                            .withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Theme.of(context).colorScheme.tertiary.withOpacity(0.3)),
+                        border: Border.all(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .tertiary
+                                .withOpacity(0.3)),
                       ),
                       child: Column(
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.construction, color: Theme.of(context).colorScheme.tertiary, size: 20),
+                              Icon(Icons.construction,
+                                  color: Theme.of(context).colorScheme.tertiary,
+                                  size: 20),
                               const SizedBox(width: 8),
                               Text(
                                 'Feature in Development',
-                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).colorScheme.tertiary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .tertiary,
                                     ),
                               ),
                             ],
@@ -64,8 +80,13 @@ class CreateAccountPage extends StatelessWidget {
                           Text(
                             'Account creation and user profiles are currently being developed. Stay tuned for updates!',
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                 ),
                           ),
                         ],

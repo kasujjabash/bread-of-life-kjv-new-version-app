@@ -20,18 +20,26 @@ class SpiritualDisciplinePage extends StatelessWidget {
                 children: [
                   Icon(Icons.spa, size: 80, color: Colors.green),
                   const SizedBox(height: 24),
-                  Text('Spiritual Disciplines', 
-                       style: Theme.of(context).textTheme.headlineMedium),
+                  Text('Spiritual Disciplines',
+                      style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 16),
-                  Text('Deepen your faith through spiritual practices like fasting, meditation, and prayer.',
-                       textAlign: TextAlign.center,
-                       style: Theme.of(context).textTheme.bodyLarge),
+                  Text(
+                      'Deepen your faith through spiritual practices like fasting, meditation, and prayer.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge),
                   const SizedBox(height: 32),
-                  _buildDisciplineCard(context, 'Fasting', Icons.restaurant_menu, 'Spiritual cleansing and focus'),
-                  _buildDisciplineCard(context, 'Meditation', Icons.self_improvement, 'Quiet reflection on God\'s Word'),
-                  _buildDisciplineCard(context, 'Prayer', Icons.favorite, 'Daily communication with God'),
+                  _buildDisciplineCard(context, 'Fasting',
+                      Icons.restaurant_menu, 'Spiritual cleansing and focus'),
+                  _buildDisciplineCard(
+                      context,
+                      'Meditation',
+                      Icons.self_improvement,
+                      'Quiet reflection on God\'s Word'),
+                  _buildDisciplineCard(context, 'Prayer', Icons.favorite,
+                      'Daily communication with God'),
                   const SizedBox(height: 16),
-                  Text('More features coming soon!', style: Theme.of(context).textTheme.bodyMedium),
+                  Text('More features coming soon!',
+                      style: Theme.of(context).textTheme.bodyMedium),
                 ],
               ),
             ),
@@ -42,7 +50,8 @@ class SpiritualDisciplinePage extends StatelessWidget {
     );
   }
 
-  Widget _buildDisciplineCard(BuildContext context, String title, IconData icon, String description) {
+  Widget _buildDisciplineCard(
+      BuildContext context, String title, IconData icon, String description) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
@@ -60,7 +69,8 @@ class SpiritualDisciplinePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: Theme.of(context).textTheme.titleMedium),
-                Text(description, style: Theme.of(context).textTheme.bodyMedium),
+                Text(description,
+                    style: Theme.of(context).textTheme.bodyMedium),
               ],
             ),
           ),

@@ -58,23 +58,38 @@ class AIPriestPage extends StatelessWidget {
                         const SizedBox(height: 24),
                         Text(
                           'AI Spiritual Advisor',
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.deepPurple,
                               ),
                         ),
                         const SizedBox(height: 12),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 8),
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                            color: Theme.of(context)
+                                .colorScheme
+                                .secondary
+                                .withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Theme.of(context).colorScheme.secondary.withOpacity(0.3)),
+                            border: Border.all(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .secondary
+                                    .withOpacity(0.3)),
                           ),
                           child: Text(
                             'Coming Soon',
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.secondary,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
                                   fontWeight: FontWeight.bold,
                                 ),
                           ),
@@ -83,10 +98,13 @@ class AIPriestPage extends StatelessWidget {
                         Text(
                           'Get personalized spiritual guidance, biblical answers to your questions, and support on your faith journey through our upcoming AI-powered spiritual advisor.',
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                height: 1.5,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                    height: 1.5,
+                                  ),
                         ),
                       ],
                     ),
@@ -121,7 +139,7 @@ class AIPriestPage extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Banner Ad
           const SafeArea(
             child: BannerAdWidget(),
@@ -136,12 +154,14 @@ class AIPriestPage extends StatelessWidget {
       {
         'icon': Icons.question_answer,
         'title': 'Biblical Q&A',
-        'description': 'Ask questions about faith, scripture, and Christian living',
+        'description':
+            'Ask questions about faith, scripture, and Christian living',
       },
       {
         'icon': Icons.lightbulb,
         'title': 'Daily Guidance',
-        'description': 'Receive personalized spiritual advice and encouragement',
+        'description':
+            'Receive personalized spiritual advice and encouragement',
       },
       {
         'icon': Icons.book,
@@ -173,7 +193,8 @@ class AIPriestPage extends StatelessWidget {
                   color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
+                    color:
+                        Theme.of(context).colorScheme.outline.withOpacity(0.1),
                   ),
                 ),
                 child: Row(
@@ -197,15 +218,23 @@ class AIPriestPage extends StatelessWidget {
                         children: [
                           Text(
                             feature['title'] as String,
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
                                   fontWeight: FontWeight.w600,
                                 ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             feature['description'] as String,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                 ),
                           ),
                         ],
@@ -224,7 +253,8 @@ class AIPriestPage extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Row(
             children: [
               Icon(Icons.notifications_active, color: Colors.deepPurple),

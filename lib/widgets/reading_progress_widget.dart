@@ -48,7 +48,8 @@ class _ReadingProgressWidgetState extends State<ReadingProgressWidget> {
     final booksRead = progressData!['booksRead'] as int;
     final totalBooks = progressData!['totalBooks'] as int;
     final readingStreak = progressData!['readingStreak'] as int;
-    final achievement = ReadingProgressService.getAchievementLevel(bookProgress);
+    final achievement =
+        ReadingProgressService.getAchievementLevel(bookProgress);
 
     return Card(
       margin: const EdgeInsets.all(16),
@@ -89,7 +90,7 @@ class _ReadingProgressWidgetState extends State<ReadingProgressWidget> {
               ],
             ),
             const SizedBox(height: 16),
-            
+
             // Achievement Level
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -127,11 +128,12 @@ class _ReadingProgressWidgetState extends State<ReadingProgressWidget> {
               ],
             ),
             const SizedBox(height: 8),
-            
+
             // Progress Bar
             LinearProgressIndicator(
               value: bookProgress / 100,
-              backgroundColor: Theme.of(context).colorScheme.outline.withOpacity(0.2),
+              backgroundColor:
+                  Theme.of(context).colorScheme.outline.withOpacity(0.2),
               valueColor: AlwaysStoppedAnimation<Color>(
                 Theme.of(context).colorScheme.primary,
               ),
@@ -141,9 +143,9 @@ class _ReadingProgressWidgetState extends State<ReadingProgressWidget> {
               '${bookProgress.toStringAsFixed(1)}% Complete',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
+                  ),
             ),
-            
+
             if (readingStreak > 0) ...[
               const SizedBox(height: 12),
               Row(

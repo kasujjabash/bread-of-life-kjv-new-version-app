@@ -26,36 +26,53 @@ class CommunityPage extends StatelessWidget {
                         color: Colors.teal.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      child: const Icon(Icons.group, size: 60, color: Colors.teal),
+                      child:
+                          const Icon(Icons.group, size: 60, color: Colors.teal),
                     ),
                     const SizedBox(height: 24),
                     Text(
                       'Community Features',
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.teal,
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.teal,
+                              ),
                     ),
                     const SizedBox(height: 16),
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .secondary
+                            .withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Theme.of(context).colorScheme.secondary.withOpacity(0.3)),
+                        border: Border.all(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .secondary
+                                .withOpacity(0.3)),
                       ),
                       child: Column(
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(Icons.construction, color: Theme.of(context).colorScheme.secondary, size: 20),
+                              Icon(Icons.construction,
+                                  color:
+                                      Theme.of(context).colorScheme.secondary,
+                                  size: 20),
                               const SizedBox(width: 8),
                               Text(
                                 'Coming Soon',
-                                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .titleMedium
+                                    ?.copyWith(
                                       fontWeight: FontWeight.bold,
-                                      color: Theme.of(context).colorScheme.secondary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .secondary,
                                     ),
                               ),
                             ],
@@ -64,8 +81,13 @@ class CommunityPage extends StatelessWidget {
                           Text(
                             'Community features including forums, group studies, and social connections are being developed.',
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                 ),
                           ),
                         ],

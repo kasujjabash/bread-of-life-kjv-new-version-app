@@ -28,7 +28,7 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     _sessionStartTime = DateTime.now();
-    
+
     // We will resume to the last position the user was
     // Delayed execution to allow the UI to build before scrolling
     Future.delayed(
@@ -47,10 +47,10 @@ class _HomePageState extends State<HomePage> {
         );
       },
     );
-    
+
     // Update daily streak when user opens the app
     ReadingProgressService.updateDailyStreak();
-    
+
     super.initState();
   }
 

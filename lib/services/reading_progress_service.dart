@@ -16,7 +16,7 @@ class ReadingProgressService {
   static Future<void> markVerseAsRead(String verseId) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> readVerses = prefs.getStringList(_readVersesKey) ?? [];
-    
+
     if (!readVerses.contains(verseId)) {
       readVerses.add(verseId);
       await prefs.setStringList(_readVersesKey, readVerses);
@@ -27,7 +27,7 @@ class ReadingProgressService {
   static Future<void> markChapterAsRead(String chapterId) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> readChapters = prefs.getStringList(_readChaptersKey) ?? [];
-    
+
     if (!readChapters.contains(chapterId)) {
       readChapters.add(chapterId);
       await prefs.setStringList(_readChaptersKey, readChapters);
@@ -38,7 +38,7 @@ class ReadingProgressService {
   static Future<void> markBookAsRead(String bookId) async {
     final prefs = await SharedPreferences.getInstance();
     List<String> readBooks = prefs.getStringList(_readBooksKey) ?? [];
-    
+
     if (!readBooks.contains(bookId)) {
       readBooks.add(bookId);
       await prefs.setStringList(_readBooksKey, readBooks);
@@ -50,7 +50,7 @@ class ReadingProgressService {
     final prefs = await SharedPreferences.getInstance();
     int currentTime = prefs.getInt(_totalReadingTimeKey) ?? 0;
     await prefs.setInt(_totalReadingTimeKey, currentTime + minutes);
-    
+
     // Update last read date
     await prefs.setString(_lastReadDateKey, DateTime.now().toIso8601String());
   }
@@ -58,7 +58,7 @@ class ReadingProgressService {
   /// Get reading statistics
   static Future<Map<String, dynamic>> getReadingStats() async {
     final prefs = await SharedPreferences.getInstance();
-    
+
     List<String> readVerses = prefs.getStringList(_readVersesKey) ?? [];
     List<String> readChapters = prefs.getStringList(_readChaptersKey) ?? [];
     List<String> readBooks = prefs.getStringList(_readBooksKey) ?? [];
@@ -90,22 +90,23 @@ class ReadingProgressService {
   static Future<int> _calculateReadingStreak() async {
     final prefs = await SharedPreferences.getInstance();
     String? lastReadDate = prefs.getString(_lastReadDateKey);
-    
+
     if (lastReadDate == null) return 0;
-    
+
     DateTime lastRead = DateTime.parse(lastReadDate);
     DateTime now = DateTime.now();
     DateTime today = DateTime(now.year, now.month, now.day);
-    DateTime lastReadDay = DateTime(lastRead.year, lastRead.month, lastRead.day);
-    
+    DateTime lastReadDay =
+        DateTime(lastRead.year, lastRead.month, lastRead.day);
+
     int daysDifference = today.difference(lastReadDay).inDays;
-    
+
     // If last read was today or yesterday, continue streak
     if (daysDifference <= 1) {
       List<String> streakDates = prefs.getStringList('streak_dates') ?? [];
       return streakDates.length;
     }
-    
+
     // Streak broken, reset
     await prefs.remove('streak_dates');
     return 0;
@@ -116,9 +117,9 @@ class ReadingProgressService {
     final prefs = await SharedPreferences.getInstance();
     DateTime now = DateTime.now();
     String todayKey = '${now.year}-${now.month}-${now.day}';
-    
+
     List<String> streakDates = prefs.getStringList('streak_dates') ?? [];
-    
+
     if (!streakDates.contains(todayKey)) {
       streakDates.add(todayKey);
       await prefs.setStringList('streak_dates', streakDates);

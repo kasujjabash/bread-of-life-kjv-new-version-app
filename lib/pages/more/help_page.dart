@@ -20,12 +20,12 @@ class HelpPage extends StatelessWidget {
                 children: [
                   Icon(Icons.help_outline, size: 80, color: Colors.blueGrey),
                   const SizedBox(height: 24),
-                  Text('Need Help?', 
-                       style: Theme.of(context).textTheme.headlineMedium),
+                  Text('Need Help?',
+                      style: Theme.of(context).textTheme.headlineMedium),
                   const SizedBox(height: 16),
                   Text('Contact our developer team for support.',
-                       textAlign: TextAlign.center,
-                       style: Theme.of(context).textTheme.bodyLarge),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyLarge),
                   const SizedBox(height: 32),
                   ElevatedButton.icon(
                     onPressed: () => _showContactInfo(context),
@@ -101,8 +101,8 @@ class HelpPage extends StatelessWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                Icon(Icons.access_time, 
-                     color: Theme.of(context).colorScheme.primary, size: 16),
+                Icon(Icons.access_time,
+                    color: Theme.of(context).colorScheme.primary, size: 16),
                 const SizedBox(width: 8),
                 Text(
                   'Response Time: Within 24 hours',
@@ -115,8 +115,8 @@ class HelpPage extends StatelessWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.language, 
-                     color: Theme.of(context).colorScheme.primary, size: 16),
+                Icon(Icons.language,
+                    color: Theme.of(context).colorScheme.primary, size: 16),
                 const SizedBox(width: 8),
                 Text(
                   'Languages: English, Others available',

@@ -39,56 +39,81 @@ class MorePage extends StatelessWidget {
                       subtitle: 'Coming Soon',
                       icon: Icons.psychology,
                       color: Colors.deepPurple,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AIPriestPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const AIPriestPage())),
                     ),
                     _FeatureItem(
                       title: 'Learning Plan',
                       subtitle: 'Track Progress',
                       icon: Icons.school,
                       color: Colors.blue,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const LearningPlanPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const LearningPlanPage())),
                     ),
                     _FeatureItem(
                       title: 'Spiritual Growth',
                       subtitle: 'Fasting & More',
                       icon: Icons.spa,
                       color: Colors.green,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const SpiritualDisciplinePage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  const SpiritualDisciplinePage())),
                     ),
                     _FeatureItem(
                       title: 'Accept Jesus',
                       subtitle: 'New Life',
                       icon: Icons.favorite,
                       color: Colors.red,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const AcceptJesusPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const AcceptJesusPage())),
                     ),
                     _FeatureItem(
                       title: 'Prayer Requests',
                       subtitle: 'Share & Pray',
                       icon: Icons.church,
                       color: Colors.orange,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const PrayerRequestPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const PrayerRequestPage())),
                     ),
                     _FeatureItem(
                       title: 'Community',
                       subtitle: 'Connect',
                       icon: Icons.group,
                       color: Colors.teal,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const CommunityPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const CommunityPage())),
                     ),
                     _FeatureItem(
                       title: 'Account',
                       subtitle: 'Profile',
                       icon: Icons.person_add,
                       color: Colors.indigo,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const CreateAccountPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const CreateAccountPage())),
                     ),
                     _FeatureItem(
                       title: 'Support',
                       subtitle: 'Help & Contact',
                       icon: Icons.help_outline,
                       color: Colors.blueGrey,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const HelpPage())),
+                      onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const HelpPage())),
                     ),
                   ]),
 
@@ -97,7 +122,7 @@ class MorePage extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Banner Ad at the bottom
           const SafeArea(
             child: BannerAdWidget(),
@@ -106,8 +131,6 @@ class MorePage extends StatelessWidget {
       ),
     );
   }
-
-
 
   Widget _buildFeatureGrid(BuildContext context, List<_FeatureItem> items) {
     return GridView.builder(

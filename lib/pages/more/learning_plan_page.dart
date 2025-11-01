@@ -78,7 +78,7 @@ class _LearningPlanPageState extends State<LearningPlanPage>
                     ),
                   ),
           ),
-          
+
           // Banner Ad
           const SafeArea(
             child: BannerAdWidget(),
@@ -94,7 +94,8 @@ class _LearningPlanPageState extends State<LearningPlanPage>
     final bookProgress = progressData!['bookProgress'] as double;
     final booksRead = progressData!['booksRead'] as int;
     final totalBooks = progressData!['totalBooks'] as int;
-    final achievement = ReadingProgressService.getAchievementLevel(bookProgress);
+    final achievement =
+        ReadingProgressService.getAchievementLevel(bookProgress);
 
     return Container(
       width: double.infinity,
@@ -123,7 +124,7 @@ class _LearningPlanPageState extends State<LearningPlanPage>
                 ),
           ),
           const SizedBox(height: 24),
-          
+
           // Animated Progress Circle
           SizedBox(
             width: 200,
@@ -144,16 +145,22 @@ class _LearningPlanPageState extends State<LearningPlanPage>
                       children: [
                         Text(
                           '${(bookProgress * _progressController.value).toInt()}%',
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.blue,
                               ),
                         ),
                         Text(
                           'Complete',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                  ),
                         ),
                       ],
                     ),
@@ -162,7 +169,7 @@ class _LearningPlanPageState extends State<LearningPlanPage>
               },
             ),
           ),
-          
+
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -276,7 +283,8 @@ class _LearningPlanPageState extends State<LearningPlanPage>
                     Text(
                       path['description'] as String,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            color:
+                                Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                     ),
                   ],
@@ -285,29 +293,35 @@ class _LearningPlanPageState extends State<LearningPlanPage>
             ],
           ),
           const SizedBox(height: 16),
-          
 
-          
           const SizedBox(height: 16),
-          
+
           // Books list
           Wrap(
             spacing: 8,
             runSpacing: 4,
-            children: (path['books'] as List<String>).map((book) => Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.5),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                book,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
-                    ),
-              ),
-            )).toList(),
+            children: (path['books'] as List<String>)
+                .map((book) => Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceVariant
+                            .withOpacity(0.5),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        book,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                              fontWeight: FontWeight.w500,
+                            ),
+                      ),
+                    ))
+                .toList(),
           ),
         ],
       ),
@@ -349,50 +363,65 @@ class _LearningPlanPageState extends State<LearningPlanPage>
         ),
         const SizedBox(height: 16),
         Row(
-          children: stats.map((stat) => Expanded(
-            child: Container(
-              margin: const EdgeInsets.only(right: 8),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
-                ),
-              ),
-              child: Column(
-                children: [
-                  Icon(
-                    stat['icon'] as IconData,
-                    color: Theme.of(context).colorScheme.primary,
-                    size: 24,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    stat['value'] as String,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.primary,
+          children: stats
+              .map((stat) => Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceVariant
+                            .withOpacity(0.3),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .outline
+                              .withOpacity(0.1),
                         ),
-                  ),
-                  Text(
-                    stat['total'] as String,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    stat['title'] as String,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
-                  ),
-                ],
-              ),
-            ),
-          )).toList(),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(
+                            stat['icon'] as IconData,
+                            color: Theme.of(context).colorScheme.primary,
+                            size: 24,
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            stat['value'] as String,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                          ),
+                          Text(
+                            stat['total'] as String,
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
+                                    ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            stat['title'] as String,
+                            textAlign: TextAlign.center,
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ))
+              .toList(),
         ),
       ],
     );

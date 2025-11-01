@@ -5,7 +5,7 @@ import 'package:kjv/widgets/banner_ad_widget.dart';
 class AcceptJesusPage extends StatelessWidget {
   const AcceptJesusPage({super.key});
 
-  static const String formUrl = 'https://forms.gle/KXBsq6UWA8Cz28cB7';
+  static const String formUrl = 'https://forms.gle/cgxuBk5gK8yRfM8';
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,10 @@ class AcceptJesusPage extends StatelessWidget {
                         const SizedBox(height: 24),
                         Text(
                           'New Life in Christ',
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineMedium
+                              ?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: Colors.red,
                               ),
@@ -70,19 +73,23 @@ class AcceptJesusPage extends StatelessWidget {
                         Text(
                           '"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."',
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontStyle: FontStyle.italic,
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                height: 1.5,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                    fontStyle: FontStyle.italic,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                    height: 1.5,
+                                  ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           '- John 3:16',
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Colors.red,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.red,
+                                  ),
                         ),
                       ],
                     ),
@@ -107,7 +114,7 @@ class AcceptJesusPage extends StatelessWidget {
               ),
             ),
           ),
-          
+
           // Banner Ad
           const SafeArea(
             child: BannerAdWidget(),
@@ -122,22 +129,27 @@ class AcceptJesusPage extends StatelessWidget {
       {
         'number': '1',
         'title': 'Acknowledge',
-        'description': 'Recognize that you are a sinner in need of God\'s forgiveness',
-        'verse': '"All have sinned and fall short of the glory of God" - Romans 3:23',
+        'description':
+            'Recognize that you are a sinner in need of God\'s forgiveness',
+        'verse':
+            '"All have sinned and fall short of the glory of God" - Romans 3:23',
         'color': Colors.blue,
       },
       {
         'number': '2',
         'title': 'Believe',
-        'description': 'Believe that Jesus Christ died for your sins and rose again',
-        'verse': '"If you believe in your heart that God raised Jesus from the dead, you will be saved" - Romans 10:9',
+        'description':
+            'Believe that Jesus Christ died for your sins and rose again',
+        'verse':
+            '"If you believe in your heart that God raised Jesus from the dead, you will be saved" - Romans 10:9',
         'color': Colors.blue,
       },
       {
         'number': '3',
         'title': 'Confess',
         'description': 'Confess Jesus as your Lord and Savior',
-        'verse': '"If you declare with your mouth, \'Jesus is Lord,\' you will be saved" - Romans 10:9',
+        'verse':
+            '"If you declare with your mouth, \'Jesus is Lord,\' you will be saved" - Romans 10:9',
         'color': Colors.green,
       },
     ];
@@ -197,17 +209,19 @@ class AcceptJesusPage extends StatelessWidget {
                       children: [
                         Text(
                           step['title'] as String,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: step['color'] as Color,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: step['color'] as Color,
+                                  ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           step['description'] as String,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                height: 1.4,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    height: 1.4,
+                                  ),
                         ),
                         const SizedBox(height: 12),
                         Container(
@@ -218,10 +232,13 @@ class AcceptJesusPage extends StatelessWidget {
                           ),
                           child: Text(
                             step['verse'] as String,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  fontStyle: FontStyle.italic,
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                ),
+                            style:
+                                Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      fontStyle: FontStyle.italic,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .onSurfaceVariant,
+                                    ),
                           ),
                         ),
                       ],
@@ -313,12 +330,14 @@ class AcceptJesusPage extends StatelessWidget {
       {
         'icon': Icons.volunteer_activism,
         'title': 'Pray Regularly',
-        'description': 'Develop a personal relationship with God through prayer',
+        'description':
+            'Develop a personal relationship with God through prayer',
       },
       {
         'icon': Icons.share,
         'title': 'Share Your Faith',
-        'description': 'Tell others about the love and hope you\'ve found in Jesus',
+        'description':
+            'Tell others about the love and hope you\'ve found in Jesus',
       },
     ];
 
@@ -363,16 +382,20 @@ class AcceptJesusPage extends StatelessWidget {
                       children: [
                         Text(
                           step['title'] as String,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           step['description'] as String,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurfaceVariant,
+                                  ),
                         ),
                       ],
                     ),
@@ -394,7 +417,8 @@ class AcceptJesusPage extends StatelessWidget {
         );
       } else {
         if (context.mounted) {
-          _showErrorDialog(context, 'Could not open the form. Please try again later.');
+          _showErrorDialog(
+              context, 'Could not open the form. Please try again later.');
         }
       }
     } catch (e) {
@@ -409,7 +433,8 @@ class AcceptJesusPage extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Row(
             children: [
               Icon(Icons.error_outline, color: Colors.red),

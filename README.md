@@ -5,12 +5,14 @@ A beautiful Flutter-based Bible study application featuring the complete King Ja
 ## ✨ Features
 
 ### 📚 **Core Bible Features**
+
 - Complete KJV Bible text with 31,102 verses
 - Fast search functionality across all verses
 - Bookmark and highlight favorite verses
 - Clean, readable interface with adjustable text
 
 ### 🏆 **Engagement Features**
+
 - **Daily Verse Widget** - New inspiring verse every day
 - **Reading Streaks** - Track daily Bible reading habits
 - **Achievement System** - Unlock badges for consistent reading
@@ -18,6 +20,7 @@ A beautiful Flutter-based Bible study application featuring the complete King Ja
 - **Daily Devotions** - Spiritual insights and reflections
 
 ### 💰 **Monetization**
+
 - Google AdMob integration
 - Banner ads on all screens
 - Optimized for revenue generation
@@ -25,12 +28,14 @@ A beautiful Flutter-based Bible study application featuring the complete King Ja
 ## 🚀 **Getting Started**
 
 ### Prerequisites
+
 - Flutter 3.35.3 or higher
 - Dart 3.9.2 or higher
 - Android Studio / VS Code
 - AdMob account for ads
 
 ### Installation
+
 ```bash
 # Clone the repository
 git clone [your-repo-url]
@@ -44,6 +49,7 @@ flutter run
 ```
 
 ### Building for Release
+
 ```bash
 # Android App Bundle (recommended for Google Play)
 flutter build appbundle --release
@@ -55,20 +61,25 @@ flutter build apk --release
 ## 📱 **Screenshots**
 
 ### Home Screen
+
 <img src="screenshots/Screenshot_1704717672.png" alt="Home Screen" width="300">
 
 ### Books Library
+
 <img src="screenshots/Screenshot_1704717708.png" alt="Books Library" width="300">
 
 ### Search Feature
+
 <img src="screenshots/Screenshot_1704717694.png" alt="Search Feature" width="300">
 
 ## 📱 **Supported Platforms**
+
 - ✅ Android (API 21+)
 - ✅ iOS (coming soon)
 - 🔄 Web (future release)
 
 ## 🛠 **Tech Stack**
+
 - **Framework:** Flutter 3.35.3
 - **State Management:** Provider
 - **Local Storage:** SharedPreferences
@@ -77,6 +88,7 @@ flutter build apk --release
 - **Data:** JSON-based Bible text
 
 ## 📊 **App Statistics**
+
 - 📖 66 Books (39 Old Testament + 27 New Testament)
 - 📜 1,189 Chapters
 - ✍️ 31,102 Verses
@@ -84,11 +96,13 @@ flutter build apk --release
 - 📈 Reading progress tracking
 
 ## 🔐 **Security & Privacy**
+
 - Keys and sensitive data excluded from version control
 - Secure build configuration for production
 - Privacy-compliant data handling
 
 ## 📞 **Support**
+
 For support, feature requests, or bug reports, please contact us or create an issue.
 
 ---

@@ -50,12 +50,21 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                         borderRadius: BorderRadius.circular(16),
                         gradient: LinearGradient(
                           colors: [
-                            Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                            Theme.of(context).colorScheme.primary.withOpacity(0.05),
+                            Theme.of(context)
+                                .colorScheme
+                                .primary
+                                .withOpacity(0.1),
+                            Theme.of(context)
+                                .colorScheme
+                                .primary
+                                .withOpacity(0.05),
                           ],
                         ),
                         border: Border.all(
-                          color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+                          color: Theme.of(context)
+                              .colorScheme
+                              .primary
+                              .withOpacity(0.2),
                         ),
                       ),
                       child: Column(
@@ -68,7 +77,10 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                           const SizedBox(height: 16),
                           Text(
                             'Share Your Prayer Request',
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: Theme.of(context).colorScheme.primary,
                                 ),
@@ -77,15 +89,23 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                           Text(
                             '"Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours."',
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(
                                   fontStyle: FontStyle.italic,
-                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
                                 ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             '- Mark 11:24',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: Theme.of(context).colorScheme.primary,
                                 ),
@@ -150,7 +170,8 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                         label: const Text('Submit Prayer Request'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.all(16),
-                          backgroundColor: Theme.of(context).colorScheme.primary,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12),
@@ -164,7 +185,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
               ),
             ),
           ),
-          
+
           // Banner Ad
           const SafeArea(
             child: BannerAdWidget(),
@@ -181,16 +202,21 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             title: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.secondary.withOpacity(0.1),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .secondary
+                        .withOpacity(0.1),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Icon(Icons.construction, color: Theme.of(context).colorScheme.secondary, size: 20),
+                  child: Icon(Icons.construction,
+                      color: Theme.of(context).colorScheme.secondary, size: 20),
                 ),
                 const SizedBox(width: 12),
                 const Text('Feature Coming Soon'),
@@ -218,9 +244,10 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
                       Expanded(
                         child: Text(
                           'For now, you can pray directly or contact our support for prayer requests.',
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: Colors.blue,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: Colors.blue,
+                                  ),
                         ),
                       ),
                     ],
