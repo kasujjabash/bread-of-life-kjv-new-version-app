@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:kjv/widgets/banner_ad_widget.dart';
 import 'package:kjv/services/reading_progress_service.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class LearningPlanPage extends StatefulWidget {
   const LearningPlanPage({super.key});
@@ -15,6 +16,11 @@ class _LearningPlanPageState extends State<LearningPlanPage>
   late AnimationController _progressController;
   Map<String, dynamic>? progressData;
   bool isLoading = true;
+  
+  // Search functionality
+  final TextEditingController _searchController = TextEditingController();
+  List<Map<String, dynamic>> _searchResults = [];
+  bool _isSearching = false;
 
   @override
   void initState() {
@@ -29,6 +35,7 @@ class _LearningPlanPageState extends State<LearningPlanPage>
   @override
   void dispose() {
     _progressController.dispose();
+    _searchController.dispose();
     super.dispose();
   }
 
@@ -63,17 +70,26 @@ class _LearningPlanPageState extends State<LearningPlanPage>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Main Progress Circle
-                        _buildMainProgress(context),
-                        const SizedBox(height: 32),
+                        // Search Section
+                        _buildSearchSection(context),
+                        const SizedBox(height: 24),
 
-                        // Learning Path Cards
-                        _buildLearningPaths(context),
-                        const SizedBox(height: 32),
+                        // Search Results or Main Content
+                        if (_isSearching) ...[
+                          _buildSearchResults(context),
+                        ] else ...[
+                          // Main Progress Circle
+                          _buildMainProgress(context),
+                          const SizedBox(height: 32),
 
-                        // Quick Stats
-                        _buildQuickStats(context),
-                        const SizedBox(height: 20),
+                          // Learning Path Cards
+                          _buildLearningPaths(context),
+                          const SizedBox(height: 32),
+
+                          // Quick Stats
+                          _buildQuickStats(context),
+                          const SizedBox(height: 20),
+                        ],
                       ],
                     ),
                   ),

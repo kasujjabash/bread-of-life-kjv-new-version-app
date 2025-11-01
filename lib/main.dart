@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:kjv/pages/devotions.dart';
 import 'package:kjv/pages/splash_screen.dart';
 import 'package:kjv/pages/home_page.dart';
@@ -102,7 +103,7 @@ class _MainAppState extends State<MainApp> {
               brightness: Brightness.light,
             ),
             useMaterial3: true,
-            fontFamily: 'Montserrat',
+            textTheme: GoogleFonts.interTextTheme(),
             appBarTheme: const AppBarTheme(
               elevation: 0,
               backgroundColor: Colors.white,
@@ -133,7 +134,7 @@ class _MainAppState extends State<MainApp> {
               brightness: Brightness.dark,
             ),
             useMaterial3: true,
-            fontFamily: 'Montserrat',
+            textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
             appBarTheme: const AppBarTheme(
               elevation: 0,
               backgroundColor: Colors.black,

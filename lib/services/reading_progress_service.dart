@@ -135,4 +135,57 @@ class ReadingProgressService {
     if (bookProgress >= 10) return 'New Believer 👶';
     return 'Starting Journey 🚶';
   }
+
+  /// Check if a verse has been read
+  static Future<bool> hasReadVerse(String verseId) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> readVerses = prefs.getStringList(_readVersesKey) ?? [];
+    return readVerses.contains(verseId);
+  }
+
+  /// Check if a chapter has been read
+  static Future<bool> hasReadChapter(String chapterId) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> readChapters = prefs.getStringList(_readChaptersKey) ?? [];
+    return readChapters.contains(chapterId);
+  }
+
+  /// Check if a book has been read
+  static Future<bool> hasReadBook(String bookId) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> readBooks = prefs.getStringList(_readBooksKey) ?? [];
+    return readBooks.contains(bookId);
+  }
+
+  /// Get all read chapters
+  static Future<List<String>> getReadChapters() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_readChaptersKey) ?? [];
+  }
+
+  /// Get all read verses
+  static Future<List<String>> getReadVerses() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getStringList(_readVersesKey) ?? [];
+  }
+
+  /// Get reading progress for a specific book
+  static Future<Map<String, dynamic>> getBookProgress(String bookName) async {
+    final prefs = await SharedPreferences.getInstance();
+    List<String> readChapters = prefs.getStringList(_readChaptersKey) ?? [];
+    
+    // Count chapters read for this book
+    int chaptersRead = 0;
+    for (String chapterId in readChapters) {
+      if (chapterId.startsWith(bookName)) {
+        chaptersRead++;
+      }
+    }
+    
+    return {
+      'bookName': bookName,
+      'chaptersRead': chaptersRead,
+      'isCompleted': chaptersRead > 0, // Simplified for now
+    };
+  }
 }
