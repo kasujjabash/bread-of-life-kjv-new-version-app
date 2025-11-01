@@ -55,7 +55,7 @@ class _FormWebViewPageState extends State<FormWebViewPage> {
     try {
       final uri = Uri.parse(widget.formUrl);
       if (await canLaunchUrl(uri)) {
-        await launchUrl(uri, mode: LaunchMode.externalApplication);
+        await launchUrl(uri);
         if (mounted) {
           Navigator.of(context).pop();
         }
