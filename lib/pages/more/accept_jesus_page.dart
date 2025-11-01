@@ -5,7 +5,8 @@ import 'package:kjv/pages/more/form_webview_page.dart';
 class AcceptJesusPage extends StatelessWidget {
   const AcceptJesusPage({super.key});
 
-  static const String formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdd6893Qllnh6pkgVWWZtJ_UNvQYqYwXdeGvK-3prwRfnV5bQ/viewform';
+  static const String formUrl =
+      'https://docs.google.com/forms/d/e/1FAIpQLSdd6893Qllnh6pkgVWWZtJ_UNvQYqYwXdeGvK-3prwRfnV5bQ/viewform';
 
   @override
   Widget build(BuildContext context) {
