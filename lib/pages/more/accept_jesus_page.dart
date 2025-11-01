@@ -5,7 +5,7 @@ import 'package:kjv/widgets/banner_ad_widget.dart';
 class AcceptJesusPage extends StatelessWidget {
   const AcceptJesusPage({super.key});
 
-  static const String formUrl = 'https://forms.gle/cgxuBk5gK8yRfM8';
+  static const String formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdd6893Qllnh6pkgVWWZtJ_UNvQYqYwXdeGvK-3prwRfnV5bQ/viewform';
 
   @override
   Widget build(BuildContext context) {
@@ -302,8 +302,8 @@ class AcceptJesusPage extends StatelessWidget {
               label: const Text('Begin Your Journey'),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.all(16),
-                backgroundColor: Colors.red,
-                foregroundColor: Colors.white,
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                foregroundColor: Theme.of(context).colorScheme.onPrimary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -435,11 +435,11 @@ class AcceptJesusPage extends StatelessWidget {
         return AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Row(
+          title: Row(
             children: [
-              Icon(Icons.error_outline, color: Colors.red),
-              SizedBox(width: 8),
-              Text('Error'),
+              Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
+              const SizedBox(width: 8),
+              const Text('Error'),
             ],
           ),
           content: Text(message),
