@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:kjv/widgets/banner_ad_widget.dart';
+import 'package:kjv/pages/more/form_webview_page.dart';
 
 class AcceptJesusPage extends StatelessWidget {
   const AcceptJesusPage({super.key});
@@ -407,54 +407,15 @@ class AcceptJesusPage extends StatelessWidget {
     );
   }
 
-  Future<void> _openAcceptanceForm(BuildContext context) async {
-    try {
-      final uri = Uri.parse(formUrl);
-      if (await canLaunchUrl(uri)) {
-        await launchUrl(
-          uri,
-          mode: LaunchMode.inAppWebView,
-          webViewConfiguration: const WebViewConfiguration(
-            enableJavaScript: true,
-            enableDomStorage: true,
-          ),
-        );
-      } else {
-        if (context.mounted) {
-          _showErrorDialog(
-              context, 'Could not open the form. Please try again later.');
-        }
-      }
-    } catch (e) {
-      if (context.mounted) {
-        _showErrorDialog(context, 'An error occurred. Please try again.');
-      }
-    }
-  }
-
-  void _showErrorDialog(BuildContext context, String message) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: Row(
-            children: [
-              Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
-              const SizedBox(width: 8),
-              const Text('Error'),
-            ],
-          ),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('OK'),
-            ),
-          ],
-        );
-      },
+  void _openAcceptanceForm(BuildContext context) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const FormWebViewPage(
+          formUrl: formUrl,
+          title: 'Begin Your Journey',
+        ),
+      ),
     );
   }
 }
